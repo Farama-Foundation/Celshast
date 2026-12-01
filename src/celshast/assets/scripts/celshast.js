@@ -1,4 +1,5 @@
 import Gumshoe from "./gumshoe-patched.js";
+import { setupFundraiserBanner } from "./fundraiser.js";
 
 ////////////////////////////////////////////////////////////////////////////////
 // Scroll Handling
@@ -155,6 +156,7 @@ function setupTheme() {
 }
 
 function setup() {
+  setupFundraiserBanner();
   setupTheme();
   setupScrollHandler();
   setupScrollSpy();

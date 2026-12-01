@@ -24,6 +24,13 @@ pip install -e .
 html_theme = "celshast"
 ```
 
+## Shared fundraiser banner
+
+The campaign content, December schedule and dismissal behavior are served from
+farama.org. Celshast places that notice above the docs header and sidebar, and
+keeps fixed mobile headers below it while it is visible. Documentation sites
+need to rebuild with the updated theme to receive placement changes.
+
 ## Build Documentation
 
 To build and serve the documentation website you should go to the `docs/` directory and choose one of the following options.
