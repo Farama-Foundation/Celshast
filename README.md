@@ -323,9 +323,19 @@ To enable Google Analytics add the following theme option in the `conf.py` file.
 
 ```python
 html_theme_options = {
-    "gtag": "G-6H9C8TWXZ8",
+    "gtag": "G-XXXXXXXXXX",  # Use your site's GA4 measurement ID.
 }
 ```
+
+The theme asks visitors to Allow or Deny analytics. Google Analytics is configured
+in the page head and its script is loaded only after Allow. The choice is remembered
+for that site using the existing `acceptedCookieAlert` local-storage key; returning
+visitors who previously allowed analytics do not need to accept again. If browser
+storage is unavailable, the choice applies only to the current page.
+
+After updating Celshast, rebuild and deploy the documentation to apply changes to
+analytics setup. Verify collection with Tag Assistant after accepting analytics;
+Google Analytics diagnostics may take time to refresh.
 
 ### Donations Banner/Button
 
