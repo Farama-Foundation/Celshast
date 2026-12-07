@@ -3,6 +3,9 @@
   <head>
     {%- block site_meta -%}
     <meta charset="utf-8"/>
+    {% if theme_gtag %}
+      {% include "partials/_analytics.html" %}
+    {% endif %}
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="{{ theme_description }}">
@@ -171,63 +174,6 @@
       document.querySelector(".farama-header-menu__btn").addEventListener("click", toggleMenu);
       document.getElementById("farama-close-menu").addEventListener("click", toggleMenu);
     </script>
-
-    {# Gtag #}
-    {% if theme_gtag -%}
-      <script async src="https://www.googletagmanager.com/gtag/js?id={{ theme_gtag }}"></script>
-      <script>
-        const enableGtag = () => {
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '{{ theme_gtag }}');
-        }
-        (() => {
-            if (!localStorage.getItem("acceptedCookieAlert")) {
-                const boxElem = document.createElement("div");
-                boxElem.classList.add("cookie-alert");
-                const containerElem = document.createElement("div");
-                containerElem.classList.add("cookie-alert__container");
-                const textElem = document.createElement("p");
-                textElem.innerHTML = `This page uses <a href="https://analytics.google.com/">
-                                    Google Analytics</a> to collect statistics.`;
-                                    containerElem.appendChild(textElem);
-
-                const declineBtn = Object.assign(document.createElement("button"),
-                  {
-                    innerText: "Deny",
-                    className: "farama-btn cookie-alert__button",
-                    id: "cookie-alert__decline",
-                  }
-                );
-                declineBtn.addEventListener("click", () => {
-                  localStorage.setItem("acceptedCookieAlert", false);
-                  boxElem.remove();
-                });
-
-                const acceptBtn = Object.assign(document.createElement("button"),
-                  {
-                    innerText: "Allow",
-                    className: "farama-btn cookie-alert__button",
-                    id: "cookie-alert__accept",
-                  }
-                );
-                acceptBtn.addEventListener("click", () => {
-                  localStorage.setItem("acceptedCookieAlert", true);
-                  boxElem.remove();
-                  enableGtag();
-                });
-
-                containerElem.appendChild(declineBtn);
-                containerElem.appendChild(acceptBtn);
-                boxElem.appendChild(containerElem);
-                document.body.appendChild(boxElem);
-            } else if (localStorage.getItem("acceptedCookieAlert") === "true") {
-              enableGtag();
-            }
-        })()
-      </script>
-    {%- endif %}
 
     {# Custom JS #}
     {%- block regular_scripts -%}
