@@ -14,5 +14,8 @@
     "style-loader": "^3.3.2",
     "webpack": "^5.109.2",
     "webpack-cli": "^5.0.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
