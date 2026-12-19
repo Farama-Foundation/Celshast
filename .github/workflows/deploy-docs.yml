@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12" # keep in sync with mise.toml
+          python-version: "3.13" # keep in sync with mise.toml
 
       - uses: actions/setup-node@v7
         with:
