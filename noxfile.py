@@ -67,8 +67,7 @@ def get_release_versions(version_file):
 #
 @nox.session(reuse_venv=True)
 def docs(session):
-    session.install("-r", "docs/requirements.txt")
-    session.install(".")
+    session.install("-r", "docs/requirements.txt", ".")
 
     # Generate documentation into `build/docs`
     session.run("sphinx-build", "-b", "dirhtml", "-v", "docs/", "build/docs")
@@ -76,8 +75,9 @@ def docs(session):
 
 @nox.session(name="docs-live", reuse_venv=True)
 def docs_live(session):
-    session.install("-r", "docs/requirements.txt")
-    session.install("-e", ".", "sphinx-theme-builder[cli]")
+    session.install(
+        "-r", "docs/requirements.txt", "-e", ".", "sphinx-theme-builder[cli]"
+    )
 
     # Generate documentation into `build/docs`
     session.run("stb", "serve", "docs/", *session.posargs)
@@ -98,8 +98,7 @@ def lint(session):
 @nox.session(reuse_venv=True)
 def tests(session):
     # The tests build real Sphinx projects, some of them with MyST.
-    session.install("pytest", "-r", "docs/requirements.txt")
-    session.install(".")
+    session.install("pytest", "-r", "docs/requirements.txt", ".")
     session.run(
         "pytest",
         *session.posargs,

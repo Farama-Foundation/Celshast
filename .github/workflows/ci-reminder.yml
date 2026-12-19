@@ -2,7 +2,7 @@ name: CI failure reminders
 
 on:
   schedule:
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: "7,17,27,37,47,57 * * * *"
 
 permissions:
   checks: read
