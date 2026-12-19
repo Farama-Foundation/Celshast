@@ -1,3 +1,4 @@
+sphinx>=9,<10
 myst-parser
 sphinx-design
 sphinx-inline-tabs

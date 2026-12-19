@@ -54,6 +54,21 @@ class PageNavigationTests(unittest.TestCase):
             for direction in ("prev", "next")
         }
 
+    def test_myst_relative_link(self):
+        output = self.build(
+            "dirhtml",
+            {
+                "index.md": "# Home\n\n[Read the guide](guide.md)\n",
+                "guide.md": "---\norphan: true\n---\n\n# Guide\n",
+            },
+            myst=True,
+        )
+        html = (output / "index.html").read_text(encoding="utf-8")
+        soup = BeautifulSoup(html, "html.parser")
+        link = soup.find("a", string="Read the guide")
+        self.assertIsNotNone(link)
+        self.assertEqual(link["href"], "guide/")
+
     def test_missing_metadata_at_both_ends(self):
         # Sphinx writes alphabetically: each case renders the page with no
         # metadata before navigation has touched its metadata entry.
