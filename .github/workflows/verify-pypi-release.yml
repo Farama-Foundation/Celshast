@@ -3,7 +3,7 @@ name: Verify PyPI releases
 # Poll independently so failed jobs and bot-created releases are covered.
 on:
   schedule:
-    - cron: '5 * * * *'
+    - cron: "5 * * * *"
   workflow_dispatch:
 
 permissions:
