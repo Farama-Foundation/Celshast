@@ -1,6 +1,6 @@
 """A Farama Foundation Sphinx documentation theme based on Furo."""
 
-__version__ = "0.0.3"
+__version__ = "0.0.4"
 
 import hashlib
 import logging
