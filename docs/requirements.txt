@@ -1,4 +1,5 @@
-myst-parser
+# MyST 5.2.1 expects Path objects from Sphinx 7, which returns strings.
+myst-parser!=5.2.1
 sphinx-design
 sphinx-inline-tabs
 sphinx-tabs
