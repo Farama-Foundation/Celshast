@@ -1,8 +1,8 @@
 # Celshast
 
-A [Farama Foundation](https://farama.org/) <a href="https://www.sphinx-doc.org/">Sphinx</a> documentation theme based on the [Furo template](https://github.com/pradyunsg/furo).
+Celshast is the [Sphinx](https://www.sphinx-doc.org/) theme for [Farama Foundation](https://farama.org/) documentation sites. It is based on [Furo](https://github.com/pradyunsg/furo).
 
-To learn how to contribute to our projects' documentation go to [CONTRIBUTING.md](CONTRIBUTING.md)
+[Theme options](#theme-options) · [PyPI](https://pypi.org/project/celshast/) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/Farama-Foundation/Celshast/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 ## Install Celshast
 
@@ -67,7 +67,7 @@ sphinx-autobuild -b dirhtml . _build
 
 ### Workflow to Build Docs
 
-Our docs are hosted using GitHub Pages (using gh-pages branch) and we use a GitHub Actions workflow to build the website every time a change is made to the repository.
+These examples publish documentation to GitHub Pages from the `gh-pages` branch. Adapt the installation and generation steps to your project. The versioned examples use Gymnasium.
 
 The following code block shows an example of a `yaml` file usually named `.github/workflows/build-docs.yml` that defines the workflow.
 
@@ -75,7 +75,7 @@ The following code block shows an example of a `yaml` file usually named `.githu
 name: Deploy Docs
 on:
   push:
-    branches: [master]
+    branches: [main]
 
 permissions:
   contents: write
@@ -86,10 +86,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: "3.13"
 
       - name: Install docs dependencies
         run: pip install -r docs/requirements.txt
@@ -147,20 +147,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: pip install -r docs/requirements.txt
 
       - name: Install Gymnasium
-        run: pip install mujoco && pip install .[atari,accept-rom-license,box2d]
+        run: pip install ".[atari,box2d,mujoco]"
 
       - name: Build Envs Docs
-        run: python docs/scripts/gen_mds.py && python docs/scripts/gen_envs_display.py
+        run: python docs/_scripts/gen_mds.py && python docs/_scripts/gen_envs_display.py
 
       - name: Build
         run: sphinx-build -b dirhtml -v docs _build
@@ -197,17 +197,17 @@ jobs:
     name: Generate Website for new version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: "3.13"
 
       - name: Install docs dependencies
         run: pip install -r docs/requirements.txt
 
       - name: Install Gymnasium
-        run: pip install mujoco && pip install .[atari,accept-rom-license,box2d]
+        run: pip install ".[atari,box2d,mujoco]"
 
       - name: Build Envs Docs
         run: python docs/_scripts/gen_mds.py && python docs/_scripts/gen_envs_display.py
@@ -265,23 +265,23 @@ jobs:
     name: Generate Website for the new version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         if: inputs.commit == ''
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         if: inputs.commit != ''
         with:
           ref: ${{ inputs.commit }}
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: pip install -r docs/requirements.txt
 
       - name: Install Gymnasium
-        run: pip install mujoco && pip install .[atari,accept-rom-license,box2d]
+        run: pip install ".[atari,box2d,mujoco]"
 
       - name: Build Envs Docs
         run: python docs/_scripts/gen_mds.py && python docs/_scripts/gen_envs_display.py

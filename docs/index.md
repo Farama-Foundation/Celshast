@@ -2,10 +2,10 @@
 hide-toc: true
 ---
 
-# Celshast, a Furo fork
+# Celshast
 
 ```{project-heading}
-A clean customisable Sphinx documentation theme.
+The Sphinx theme for Farama Foundation documentation sites.
 ```
 
 Celshast is a Sphinx theme based on [Furo](https://github.com/pradyunsg/furo). Install it with `pip install celshast` and set `html_theme = "celshast"` in `conf.py`.
@@ -23,6 +23,8 @@ recommendations
 :caption: Development
 :hidden:
 
+GitHub <https://github.com/Farama-Foundation/Celshast>
+Farama Discord <https://discord.gg/PfR7a79FpQ>
 contributing/index
 kitchen-sink/index
 stability
