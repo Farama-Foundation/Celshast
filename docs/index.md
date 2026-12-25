@@ -4,18 +4,11 @@ hide-toc: true
 
 # Celshast, a Furo fork
 
-```{project-logo} _static/gymnasium-text.png
-:alt: Gymnasium Logo
-```
-
 ```{project-heading}
 A clean customisable Sphinx documentation theme.
 ```
 
-```{include} ../README.md
-:start-after: <!-- start elevator-pitch -->
-:end-before: <!-- end elevator-pitch -->
-```
+Celshast is a Sphinx theme based on [Furo](https://github.com/pradyunsg/furo). Install it with `pip install celshast` and set `html_theme = "celshast"` in `conf.py`.
 
 ```{toctree}
 :hidden:
