@@ -20,8 +20,8 @@ To work on this project, you need git 2.17+. The Python, Node, `uv`, and `just` 
 - Clone this project using git:
 
   ```
-  git clone https://github.com/pradyunsg/furo.git
-  cd furo
+  git clone https://github.com/Farama-Foundation/Celshast.git
+  cd Celshast
   ```
 
 - Install [mise] (https://mise.jdx.dev/) and provision the pinned toolchain:
@@ -89,22 +89,18 @@ just build
 # or: uvx nox -s docs
 ```
 
-Generate the documentation for Furo into the `build/docs` folder. This (mostly) does the same thing as `docs-live`, except it invokes `sphinx-build` instead of [sphinx-autobuild].
+Generate the documentation for Celshast into the `build/docs` folder. This (mostly) does the same thing as `docs-live`, except it invokes `sphinx-build` instead of [sphinx-autobuild].
 
 ## Release process
 
-- Update the changelog
-- Run `uvx nox -s release`
-- Once that command succeeds, you're done!
+The [release workflow](https://github.com/Farama-Foundation/Celshast/blob/main/.github/workflows/release.yml) builds a wheel and source distribution when a maintainer pushes a tag. It publishes to PyPI and creates the GitHub release.
 
 ## Installing directly from GitHub
 
-There are times when you might want to install the in-development version of Furo (mostly for testing that a fix actually does fix things).
-
-This can be done by directly telling pip to install from Furo from GitHub. You likely want to install from a zip archive, to avoid cloning the entire Git history:
+To test the current development version of Celshast, install it in a virtual environment.
 
 ```sh
-pip install https://github.com/pradyunsg/furo/archive/refs/heads/main.zip
+pip install https://github.com/Farama-Foundation/Celshast/archive/refs/heads/main.zip
 ```
 
 [github flow]: https://guides.github.com/introduction/flow/

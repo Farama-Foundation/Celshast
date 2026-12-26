@@ -12,20 +12,17 @@ Images
 
 An image:
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+puppy
-   :height: 200
+.. image:: ../_static/demo.png
    :width: 200
 
 A clickable image:
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+puppy
-   :target: https://unsplash.com/
-   :height: 200
+.. image:: ../_static/demo.png
+   :target: https://farama.org/
    :width: 200
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+puppy
+.. image:: ../_static/demo.png
    :align: right
-   :height: 200
    :width: 200
 
 This is a lot of text to go along with a right-aligned image, that is
@@ -43,9 +40,8 @@ sapiente veritatis doloribus accusantium molestiae modi recusandae
 excepturi facere, corrupti expedita sit nihil temporibus eius sequi
 animi, illo libero labore fuga.
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+puppy
+.. image:: ../_static/demo.png
    :align: left
-   :height: 200
    :width: 200
 
 This is a lot of text to go along with a left-aligned image, that is
@@ -66,8 +62,8 @@ animi, illo libero labore fuga.
 Figures
 -------
 
-.. figure:: https://source.unsplash.com/200x200/daily?cute+puppy
-   :alt: reStructuredText, the markup syntax
+.. figure:: ../_static/demo.png
+   :alt: Documentation preview
 
    A figure is an image with a caption and/or a legend:
 
@@ -83,7 +79,7 @@ Figures
 
 A figure directive with center alignment
 
-.. figure:: https://source.unsplash.com/200x200/daily?cute+puppy
+.. figure:: ../_static/demo.png
    :align: center
 
    This caption should be centered.

@@ -29,7 +29,7 @@ extensions = [
     "sphinx.ext.mathjax",
     "sphinx.ext.todo",
     "sphinx.ext.viewcode",
-    # Our custom extension, only meant for Furo's own documentation.
+    # Our custom extension, only meant for Celshast's own documentation.
     "celshast.sphinxext",
     # External stuff
     "myst_parser",
@@ -93,7 +93,6 @@ html_theme_options: Dict[str, Any] = {
             "class": "",
         },
     ],
-    "gtag": "G-XXXXXXXXX",
     "source_repository": "https://github.com/Farama-Foundation/Celshast/",
     "source_branch": "main",
     "source_directory": "docs/",
@@ -103,7 +102,7 @@ html_theme_options: Dict[str, Any] = {
 if "READTHEDOCS" in os.environ:
     html_theme_options["announcement"] = (
         "This documentation is hosted on Read the Docs only for testing. Please use "
-        "<a href='https://pradyunsg.me/furo/'>the main documentation</a> instead."
+        "<a href='https://github.com/Farama-Foundation/Celshast/'>the project README</a> instead."
     )
 
 # -- Options for theme development -------------------------------------------

@@ -174,7 +174,7 @@ And, honestly, looks weird.
 
 ## Custom Admonitions
 
-It is possible to define custom admonitions for use with Furo. This is done by
+It is possible to define custom admonitions for use with Celshast. This is done by
 [including custom CSS](../customisation/injecting.md) in the site.
 
 Borrowing from the [equivalent example for mkdocs-material][mkdocs-custom],

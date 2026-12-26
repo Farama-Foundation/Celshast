@@ -18,10 +18,10 @@ Hyperlinks can take various forms, so here's a list of them:
 Hyperlinks can take various forms, so here's a list of them:
 
 - standalone hyperlink: https://python.org/
-- hyperlink using references: `link <link>`__
+- hyperlink using references: `link <python-site_>`__
 - hyperlink with inline URL: `link <https://python.org/>`_
 - hyperlink to a different page: :doc:`link <../quickstart>`
 - hyperlink to a specific API element: :class:`pathlib.Path`
 
-.. _link: https://python.org/
+.. _python-site: https://python.org/
 ```

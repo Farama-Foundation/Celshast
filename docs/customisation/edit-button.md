@@ -1,6 +1,6 @@
 # Adding an edit button
 
-Furo can add a small edit button to each document to allow visitors to easily propose changes to that document using the repository's source control system.
+Celshast can add a small edit button to each document to allow visitors to easily propose changes to that document using the repository's source control system.
 
 ## With popular VCS hosts
 
@@ -8,7 +8,7 @@ Provide the relevant VCS variables, by setting the following keys in [`html_them
 
 ```python
 html_theme_options = {
-    "source_repository": "https://github.com/pradyunsg/furo/",
+    "source_repository": "https://github.com/Farama-Foundation/Celshast/",
     "source_branch": "main",
     "source_directory": "docs/",
 }
@@ -33,7 +33,7 @@ html_theme_options = {
 The `{filename}` component will be replaced with the full path to the file, as known from the base of the documentation directory.
 
 ```{important}
-Furo does not enforce that the `source_edit_link` contains `{filename}` or any sort of correctness check on this URL. Make sure to manually confirm that the link works.
+Celshast does not enforce that the `source_edit_link` contains `{filename}` or any sort of correctness check on this URL. Make sure to manually confirm that the link works.
 ```
 
 ## Read the Docs support

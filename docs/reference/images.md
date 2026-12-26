@@ -5,13 +5,13 @@ Images can be a great supplement to technical documentation text. Sphinx provide
 ## Basic Usage
 
 ```{furo-demo}
-![](https://source.unsplash.com/200x200/daily?cute+animals)
+![Documentation preview](../_static/demo.png)
 
 This is from Markdown.
 
 +++
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+animals
+.. image:: ../_static/demo.png
 
 This is from reStructuredText.
 ```
@@ -19,7 +19,7 @@ This is from reStructuredText.
 ## Alignment
 
 ````{furo-demo}
-```{image} https://source.unsplash.com/200x200/daily?cute+animals
+```{image} ../_static/demo.png
 :align: center
 ```
 
@@ -27,7 +27,7 @@ This is from Markdown.
 
 +++
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+animals
+.. image:: ../_static/demo.png
    :align: center
 
 
@@ -38,7 +38,7 @@ This is from reStructuredText.
 
 ````{furo-demo}
 
-```{figure} https://source.unsplash.com/200x200/daily?cute+animals
+```{figure} ../_static/demo.png
 This is a captioned image, which needs the "figure" directive.
 ```
 
@@ -46,7 +46,7 @@ This is from Markdown.
 
 +++
 
-.. figure:: https://source.unsplash.com/200x200/daily?cute+animals
+.. figure:: ../_static/demo.png
 
     This is a captioned image, which needs the "figure" directive.
 
@@ -57,7 +57,7 @@ This is from reStructuredText.
 
 ## Different images for dark/light mode
 
-Furo supports [light mode and dark mode](../customisation/colors) colours
+Celshast supports [light mode and dark mode](../customisation/colors) colours
 out-of-the-box. However, certain images do not work well against certain
 backgrounds (eg: if the image has a white background).
 
@@ -66,22 +66,22 @@ based on the currently active colour scheme.
 
 ````{furo-demo}
 
-```{image} https://source.unsplash.com/200x200/daily?cute+dogs
+```{image} ../_static/demo-light.png
 :align: center
 :class: only-light
 ```
 
-```{image} https://source.unsplash.com/200x200/daily?cute+cats
+```{image} ../_static/demo-dark.png
 :align: center
 :class: only-dark
 ```
 
-```{figure} https://source.unsplash.com/200x200/daily?cute+cats
+```{figure} ../_static/demo-light.png
 :align: center
 :figclass: only-light
 ```
 
-```{figure} https://source.unsplash.com/200x200/daily?cute+dogs
+```{figure} ../_static/demo-dark.png
 :align: center
 :figclass: only-dark
 ```
@@ -90,22 +90,22 @@ This is from Markdown.
 
 +++
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+dogs
+.. image:: ../_static/demo-light.png
    :align: center
    :class: only-light
 
 
-.. image:: https://source.unsplash.com/200x200/daily?cute+cats
+.. image:: ../_static/demo-dark.png
    :align: center
    :class: only-dark
 
 
-.. figure:: https://source.unsplash.com/200x200/daily?cute+cats
+.. figure:: ../_static/demo-light.png
    :align: center
    :figclass: only-light
 
 
-.. figure:: https://source.unsplash.com/200x200/daily?cute+dogs
+.. figure:: ../_static/demo-dark.png
    :align: center
    :figclass: only-dark
 
