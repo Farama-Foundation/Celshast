@@ -8,13 +8,13 @@
     {% endif %}
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark">
-    <meta name="description" content="{{ theme_description }}">
-    <meta property="og:title" content="{{ docstitle if docstitle else project }}" />
+    <meta name="description" content="{{ theme_description|e }}">
+    <meta property="og:title" content="{{ (title if title and pagename != master_doc else docstitle or project)|striptags|e }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:description" content="{{ theme_description }}" />
+    <meta property="og:description" content="{{ theme_description|e }}" />
     <meta property="og:url" content="{{ pageurl|e }}" />
     {%- if theme_image -%}
-      <meta property="og:image" content="{{ pathto(html_baseurl + '/_static/' + theme_image, 1) }}" />
+      <meta property="og:image" content="{{ pathto(html_baseurl.rstrip('/') + '/_static/' + theme_image, 1)|e }}" />
     {%- endif -%}
 
     <meta name="twitter:card" content="summary_large_image">
@@ -92,12 +92,21 @@
     {#- Custom front matter #}
     {%- block extrahead -%}{%- endblock -%}
   </head>
-  <body>
+  <body data-theme="auto">
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.body.dataset.theme = theme;
+      } catch {
+        // Storage may be blocked. The system preference still works.
+      }
+    </script>
+    <a class="skip-link" href="#celshast-main">{{ _("Skip to content") }}</a>
     <header class="farama-header" aria-label="Farama header">
       <div class="farama-header__container">
         <div class="farama-header__left--mobile">
           <label class="nav-overlay-icon" for="__navigation">
-            <div class="visually-hidden">Toggle site navigation sidebar</div>
+            <span class="visually-hidden">{{ _("Toggle site navigation") }}</span>
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <defs></defs>
               <line x1="0.5" y1="4" x2="23.5" y2="4"></line>
@@ -109,28 +118,31 @@
         <div class="farama-header__left farama-header__center--mobile">
           <a href="{{ pathto(master_doc) }}">
             {%- if theme_light_logo and theme_dark_logo %}
-              <img class="farama-header__logo only-light" src="{{ pathto('_static/' + theme_light_logo, 1) }}" alt="Light Logo"/>
-              <img class="farama-header__logo only-dark" src="{{ pathto('_static/' + theme_dark_logo, 1) }}" alt="Dark Logo"/>
+              <img class="farama-header__logo only-light" src="{{ pathto('_static/' + theme_light_logo, 1) }}" alt=""/>
+              <img class="farama-header__logo only-dark" src="{{ pathto('_static/' + theme_dark_logo, 1) }}" alt=""/>
+            {%- elif logo_url %}
+              <img class="farama-header__logo" src="{{ logo_url|e }}" alt=""/>
             {%- endif %}
             <span class="farama-header__title">{{ docstitle if docstitle else project }}</span>
           </a>
         </div>
         <div class="farama-header__right">
+          <noscript><a href="https://farama.org">Farama</a></noscript>
           <div class="farama-header-menu">
-            <button class="farama-header-menu__btn" aria-label="Open Farama Menu" aria-expanded="false" aria-haspopup="true" aria-controls="farama-menu">
-              <img class="farama-black-logo-invert" src="{{ pathto('_static/img/farama-logo-header.svg', 1) }}">
-              <svg viewBox="0 0 24 24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <button class="farama-header-menu__btn" aria-label="{{ _('Open Farama menu') }}" aria-expanded="false" aria-haspopup="dialog" aria-controls="farama-menu">
+              <img class="farama-black-logo-invert" src="{{ pathto('_static/img/farama-logo-header.svg', 1) }}" alt="">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <polyline style="stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 2px;" points="1 7 12 18 23 7"></polyline>
               </svg>
             </button>
-            <div class="farama-header-menu-container farama-hidden" aria-hidden="true" id="farama-menu">
+            <dialog class="farama-header-menu-container" aria-label="Farama Foundation" id="farama-menu">
               <div class="farama-header-menu__header">
                 <a href="https://farama.org">
-                  <img class="farama-header-menu__logo farama-white-logo-invert" src="{{ pathto('_static/img/farama_solid_white.svg', 1) }}" alt="Farama Foundation logo">
+                  <img class="farama-header-menu__logo farama-white-logo-invert" src="{{ pathto('_static/img/farama_solid_white.svg', 1) }}" alt="">
                   <span>Farama Foundation</span>
                 </a>
                 <div class="farama-header-menu-header__right">
-                  <button id="farama-close-menu">
+                  <button id="farama-close-menu" aria-label="{{ _('Close Farama menu') }}" autofocus>
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-close">
                       <line x1="3" y1="21" x2="21" y2="3"></line>
@@ -140,45 +152,43 @@
                 </div>
               </div>
               <div class="farama-header-menu__body">
-                <!-- Response from farama.org/api/projects.json -->
+                <a href="https://farama.org">{{ _("Browse Farama projects") }}</a>
               </div>
-            </div>
+            </dialog>
           </div>
         </div>
       </div>
     </header>
 
-    {% block body %}
-    <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
-    </script>
-    {% endblock %}
+    {% block body %}{% endblock %}
 
     {%- block scripts -%}
-
-    {# Farama Menu #}
-    <script>
-      const toggleMenu = () => {
-        const menuBtn = document.querySelector(".farama-header-menu__btn");
-        const menuContainer = document.querySelector(".farama-header-menu-container");
-        if (document.querySelector(".farama-header-menu").classList.contains("active")) {
-          menuBtn.setAttribute("aria-expanded", "false");
-          menuContainer.setAttribute("aria-hidden", "true");
-        } else {
-          menuBtn.setAttribute("aria-expanded", "true");
-          menuContainer.setAttribute("aria-hidden", "false");
-        }
-        document.querySelector(".farama-header-menu").classList.toggle("active");
-      }
-
-      document.querySelector(".farama-header-menu__btn").addEventListener("click", toggleMenu);
-      document.getElementById("farama-close-menu").addEventListener("click", toggleMenu);
-    </script>
 
     {# Custom JS #}
     {%- block regular_scripts -%}
     {% for path in script_files -%}
+      {% if path.filename == "_static/sphinx_highlight.js" %}
+      {# Sphinx reads storage on every page and writes to it before returning
+         search results. Skip just the highlighter when storage is blocked. #}
+      <template id="search-highlighter">{{ js_tag(path) }}</template>
+      <script>
+        (() => {
+          const script = document.getElementById("search-highlighter").content.querySelector("script");
+          const disable = () => { window.SPHINX_HIGHLIGHT_ENABLED = false; };
+          try {
+            localStorage.getItem("sphinx_highlight_terms");
+          } catch {
+            disable();
+            return;
+          }
+          script.onerror = disable;
+          script.async = false;
+          document.head.append(script);
+        })();
+      </script>
+      {% else %}
       {{ js_tag(path) }}
+      {% endif %}
     {% endfor -%}
     {%- endblock regular_scripts -%}
 
@@ -196,34 +206,35 @@
     {% if theme_versioning == True and theme_source_repository -%}
     <script>
       const versioningConfig = {
-        githubUser: '{{ theme_source_repository.rstrip("/").split("/")[-2] }}',
-        githubRepo: '{{ theme_source_repository.rstrip("/").split("/")[-1] }}',
+        githubUser: {{ theme_source_repository.rstrip("/").split("/")[-2]|tojson }},
+        githubRepo: {{ theme_source_repository.rstrip("/").split("/")[-1]|tojson }},
       };
-      fetch('/main/_static/versioning/versioning_menu.html').then(response => {
-        if (response.status === 200) {
-            response.text().then(text => {
-                const container = document.createElement("div");
-                container.innerHTML = text;
-                document.querySelector("body").appendChild(container);
-                // innerHtml doenst evaluate scripts, we need to add them dynamically
-                Array.from(container.querySelectorAll("script")).forEach(oldScript => {
-                    const newScript = document.createElement("script");
-                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
-                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
-                    oldScript.parentNode.replaceChild(newScript, oldScript);
-                });
-            });
-        } else {
-            console.warn("Unable to load versioning menu", response);
-        }
-      });
+      fetch("/main/_static/versioning/versioning_menu.html")
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(html => {
+          const template = document.createElement("template");
+          template.innerHTML = html;
+          if (!template.content.querySelector(".versions_menu")) return;
+          // Scripts in template content are inert. Activate the shared menu scripts.
+          for (const script of template.content.querySelectorAll("script")) {
+            const active = document.createElement("script");
+            active.textContent = script.textContent;
+            script.replaceWith(active);
+          }
+          const toolbar = document.querySelector(".content-icon-container");
+          (toolbar || document.body).prepend(template.content);
+        })
+        .catch(error => console.warn("Unable to load versioning menu", error));
     </script>
     {%- endif %}
 
     {% if theme_donations == True -%}
     <script>
       (() => {
-        const bannerBtns = document.querySelectorAll("#farama-donate-banner button");
+        const bannerBtns = document.querySelectorAll("#farama-donate-banner :is(button, a)");
         for (let btn of bannerBtns) {
             btn.addEventListener("click", () => {
                 const bannerElem = document.getElementById("farama-donate-banner");
@@ -244,11 +255,16 @@
             return new Date(parseInt(time)) < firstTuesday && firstTuesday <= new Date()
         }
 
-        if (!localStorage.getItem("time_shown_donations") || beforeFirstTuesdayOfMonth(localStorage.getItem("time_shown_donations"))) {
-            const bannerElem = document.getElementById("farama-donate-banner");
-            bannerElem.classList.add("active")
-            localStorage.setItem("time_shown_donations", Date.now())
+        const banner = document.getElementById("farama-donate-banner");
+        if (!banner) return;
+        try {
+          const lastShown = localStorage.getItem("time_shown_donations");
+          if (lastShown && !beforeFirstTuesdayOfMonth(lastShown)) return;
+          localStorage.setItem("time_shown_donations", Date.now());
+        } catch {
+          // Keep the banner dismissible even if persistence is unavailable.
         }
+        banner.classList.add("active");
       })();
 
     </script>

@@ -11,3 +11,15 @@
 
 :-moz-focusring
   outline: auto
+
+.skip-link
+  position: fixed
+  z-index: 110
+  top: 0
+  left: 0.5rem
+  padding: 0.75rem
+  transform: translateY(-110%)
+  background: var(--color-background-primary)
+
+  &:focus
+    transform: none

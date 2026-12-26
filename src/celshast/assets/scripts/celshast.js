@@ -1,177 +1,138 @@
-import Gumshoe from "./gumshoe-patched.js";
 import { setupFundraiserBanner } from "./fundraiser.js";
 
-////////////////////////////////////////////////////////////////////////////////
-// Scroll Handling
-////////////////////////////////////////////////////////////////////////////////
-var tocScroll = null;
-var header = null;
-var lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-const GO_TO_TOP_OFFSET = 64;
-
-// function scrollHandlerForHeader() {
-//   if (Math.floor(header.getBoundingClientRect().top) == 0) {
-//     header.classList.add("scrolled");
-//   } else {
-//     header.classList.remove("scrolled");
-//   }
-// }
-
-function scrollHandlerForBackToTop(positionY) {
-  if (positionY < GO_TO_TOP_OFFSET) {
-    document.documentElement.classList.remove("show-back-to-top");
-  } else {
-    if (positionY < lastScrollTop) {
-      document.documentElement.classList.add("show-back-to-top");
-    } else if (positionY > lastScrollTop) {
-      document.documentElement.classList.remove("show-back-to-top");
-    }
-  }
-  lastScrollTop = positionY;
-}
-
-function scrollHandlerForTOC(positionY) {
-  if (tocScroll === null) {
-    return;
-  }
-
-  // top of page.
-  if (positionY == 0) {
-    tocScroll.scrollTo(0, 0);
-  } else if (
-    // bottom of page.
-    Math.ceil(positionY) >=
-    Math.floor(document.documentElement.scrollHeight - window.innerHeight)
-  ) {
-    tocScroll.scrollTo(0, tocScroll.scrollHeight);
-  } else {
-    // somewhere in the middle.
-    const current = document.querySelector(".scroll-current");
-    if (current == null) {
-      return;
-    }
-
-    // https://github.com/pypa/pip/issues/9159 This breaks scroll behaviours.
-    // // scroll the currently "active" heading in toc, into view.
-    // const rect = current.getBoundingClientRect();
-    // if (0 > rect.top) {
-    //   current.scrollIntoView(true); // the argument is "alignTop"
-    // } else if (rect.bottom > window.innerHeight) {
-    //   current.scrollIntoView(false);
-    // }
-  }
-}
-
-function scrollHandler(positionY) {
-  // scrollHandlerForHeader();
-  scrollHandlerForBackToTop(positionY);
-  scrollHandlerForTOC(positionY);
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// Theme Toggle
-////////////////////////////////////////////////////////////////////////////////
-function setTheme(mode) {
-  if (mode !== "light" && mode !== "dark" && mode !== "auto") {
-    console.error(`Got invalid theme mode: ${mode}. Resetting to auto.`);
-    mode = "auto";
-  }
-
-  document.body.dataset.theme = mode;
-  localStorage.setItem("theme", mode);
-  console.log(`Changed to ${mode} mode.`);
-}
-
-function cycleThemeOnce() {
-  const currentTheme = localStorage.getItem("theme") || "auto";
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  if (prefersDark) {
-    // Auto (dark) -> Light -> Dark
-    if (currentTheme === "auto") {
-      setTheme("light");
-    } else if (currentTheme == "light") {
-      setTheme("dark");
-    } else {
-      setTheme("auto");
-    }
-  } else {
-    // Auto (light) -> Dark -> Light
-    if (currentTheme === "auto") {
-      setTheme("dark");
-    } else if (currentTheme == "dark") {
-      setTheme("light");
-    } else {
-      setTheme("auto");
-    }
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// Setup
-////////////////////////////////////////////////////////////////////////////////
-function setupScrollHandler() {
-  // Taken from https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event
-  let last_known_scroll_position = 0;
+function setupScrolling() {
+  const toc = document.querySelector(".toc-scroll");
+  let lastY = window.scrollY;
   let ticking = false;
 
-  window.addEventListener("scroll", function (e) {
-    last_known_scroll_position = window.scrollY;
-
-    if (!ticking) {
-      window.requestAnimationFrame(function () {
-        scrollHandler(last_known_scroll_position);
-        ticking = false;
-      });
-
-      ticking = true;
-    }
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY;
+      document.documentElement.classList.toggle(
+        "show-back-to-top",
+        y >= 64 && y < lastY,
+      );
+      lastY = y;
+      if (!toc) return;
+      if (y <= 0) toc.scrollTop = 0;
+      else if (
+        Math.ceil(y + innerHeight) >= document.documentElement.scrollHeight
+      )
+        toc.scrollTop = toc.scrollHeight;
+    });
   });
-  window.scroll();
-}
-
-function setupScrollSpy() {
-  if (tocScroll === null) {
-    return;
-  }
-
-  // Scrollspy -- highlight table on contents, based on scroll
-  // new Gumshoe(".toc-tree a", {
-  //   reflow: true,
-  //   recursive: true,
-  //   navClass: "scroll-current",
-  //   offset: () => {
-  //     let rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  //     return header.getBoundingClientRect().height + 0.5 * rem + 1;
-  //   },
-  // });
 }
 
 function setupTheme() {
-  // Attach event handlers for toggling themes
-  const buttons = document.getElementsByClassName("theme-toggle");
-  Array.from(buttons).forEach((btn) => {
-    btn.addEventListener("click", cycleThemeOnce);
+  const buttons = document.querySelectorAll(".theme-toggle");
+  function updateLabel() {
+    for (const button of buttons) {
+      button.title = `Change color theme (currently ${document.body.dataset.theme})`;
+      button.setAttribute("aria-label", button.title);
+    }
+  }
+  updateLabel();
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const modes = dark
+        ? ["auto", "light", "dark"]
+        : ["auto", "dark", "light"];
+      const current = modes.indexOf(document.body.dataset.theme);
+      const next = modes[(current + 1) % modes.length];
+      document.body.dataset.theme = next;
+      updateLabel();
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // The current page still supports theme changes without storage.
+      }
+    });
+  }
+}
+
+function setupProjectMenu() {
+  const trigger = document.querySelector(".farama-header-menu__btn");
+  const menu = document.getElementById("farama-menu");
+  if (!menu || !trigger) return;
+  trigger.addEventListener("click", () => {
+    menu.showModal();
+    trigger.setAttribute("aria-expanded", "true");
+  });
+  menu.querySelector("#farama-close-menu").addEventListener("click", () => {
+    menu.close();
+  });
+  menu.addEventListener("close", () => {
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.focus({ preventScroll: true });
   });
 }
 
-function setup() {
+// Keep the label/checkbox fallback for visitors without JavaScript. Upgrade
+// the visible opener to a native keyboard control once the page is ready.
+function setupDrawer(selector, drawerId, background) {
+  const label = document.querySelector(selector);
+  const drawer = document.getElementById(drawerId);
+  const closeButton = drawer?.querySelector(".drawer-close");
+  if (!label?.control || !closeButton) return;
+  const toggle = label.control;
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = label.className;
+  trigger.setAttribute("aria-controls", drawerId);
+  trigger.append(...label.childNodes);
+  label.replaceWith(trigger);
+
+  const outside = document.querySelectorAll(background);
+  function setOpen(open, restoreFocus = true) {
+    toggle.checked = open;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) {
+      drawer.setAttribute("role", "dialog");
+      drawer.setAttribute("aria-modal", "true");
+      closeButton.focus({ preventScroll: true });
+    } else {
+      drawer.removeAttribute("role");
+      drawer.removeAttribute("aria-modal");
+    }
+    outside.forEach((element) => (element.inert = open));
+    if (!open && restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
+  setOpen(false, false);
+  trigger.addEventListener("click", () => setOpen(true));
+  toggle.addEventListener("change", () => setOpen(toggle.checked));
+  closeButton.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("keydown", (event) => {
+    if (toggle.checked && event.key === "Escape") setOpen(false);
+  });
+  drawer.addEventListener("click", (event) => {
+    if (toggle.checked && event.target.closest("a[href]")) setOpen(false);
+  });
+  // A drawer becomes an ordinary sidebar when the viewport widens.
+  window.addEventListener("resize", () => {
+    if (toggle.checked && !trigger.getClientRects().length)
+      setOpen(false, false);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.remove("no-js");
   setupFundraiserBanner();
   setupTheme();
-  setupScrollHandler();
-  setupScrollSpy();
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// Main entrypoint
-////////////////////////////////////////////////////////////////////////////////
-function main() {
-  document.body.parentNode.classList.remove("no-js");
-
-  // header = document.querySelectorAll("header")[1];
-  tocScroll = document.querySelector(".toc-scroll");
-
-  setup();
-}
-
-document.addEventListener("DOMContentLoaded", main);
+  setupScrolling();
+  setupProjectMenu();
+  setupDrawer(
+    ".nav-overlay-icon",
+    "site-navigation",
+    ".farama-header, .main-container",
+  );
+  setupDrawer(
+    ".toc-overlay-icon",
+    "page-contents",
+    ".farama-header, .sidebar-drawer, .announcement, .farama-donate-banner, .content",
+  );
+});

@@ -65,3 +65,17 @@ dl.glossary
 
     ul
       margin-bottom: 0.125rem
+
+// Sphinx emits horizontal lists as unwrapped tables. Keep large images and
+// long words within their columns, and stack columns on narrow screens.
+table.hlist
+  table-layout: fixed
+  width: 100%
+  overflow-wrap: anywhere
+
+  td
+    vertical-align: top
+
+  @media (max-width: 30em)
+    td
+      display: block

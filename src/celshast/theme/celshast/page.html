@@ -14,35 +14,11 @@
 </label>
 
 <div class="page">
-  <!--<header class="mobile-header">
-    <div class="header-left">
-      <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
-      </label>
-    </div>
-    <div class="header-center">
-      <a href="{{ pathto(master_doc) }}"><div class="brand">{{ docstitle if docstitle else project }}</div></a>
-    </div>
-    <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
-          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-        </button>
-      </div>
-      <label class="toc-overlay-icon toc-header-icon{% if celshast_hide_toc %} no-toc{% endif %}" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-      </label>
-    </div>
-  </header>-->
-  <aside class="sidebar-drawer">
+  <aside class="sidebar-drawer" id="site-navigation" aria-label="{{ _('Site navigation') }}">
     <div class="sidebar-container">
       {% block left_sidebar %}
       <div class="sidebar-sticky">
+        <button class="drawer-close" aria-label="{{ _('Close navigation') }}">&times;</button>
         {%- for sidebar_section in sidebars %}
         {%- include sidebar_section %}
         {%- endfor %}
@@ -63,13 +39,11 @@
     {% if theme_donations == True -%}
     <div class="farama-donate-banner" id="farama-donate-banner">
       <div class="farama-donate-banner__text">
-        Donations are used to pay our to developers to maintain our libraries and develop new ones.
+        Donations help pay developers to maintain our libraries and build new ones.
       </div>
       <div class="farama-donate-banner__btns">
-        <a href="https://farama.org/donations" target="_blank" rel="noopener noreferrer">
-          <button class="farama-donate-banner__go">Donate</button>
-        </a>
-        <button class="farama-donate-banner__cancel">
+        <a class="farama-donate-banner__go" href="https://farama.org/donations" target="_blank" rel="noopener noreferrer">Donate</a>
+        <button class="farama-donate-banner__cancel" aria-label="{{ _('Dismiss donation banner') }}">
           <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <style>
@@ -106,8 +80,8 @@
             {%- include "components/edit-this-page.html" with context -%}
             {#- Theme toggle -#}
             <div class="theme-toggle-container theme-toggle-content">
-              <button class="theme-toggle" title="Toggle color theme">
-                <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <button class="theme-toggle" title="{{ _('Toggle color theme') }}">
+                <span class="visually-hidden">{{ _("Toggle color theme") }}</span>
                 <svg class="theme-icon-when-auto">
                   <use href="#svg-sun-half"></use>
                 </svg>
@@ -120,16 +94,16 @@
               </button>
             </div>
             <label class="toc-overlay-icon toc-content-icon{% if celshast_hide_toc %} no-toc{% endif %}" for="__toc">
-              <div class="visually-hidden">Toggle table of contents sidebar</div>
+              <span class="visually-hidden">{{ _("Toggle table of contents") }}</span>
               <i class="icon"><svg>
                   <use href="#svg-toc"></use>
                 </svg></i>
             </label>
           </div>
-          <article role="main">
+          <article role="main" id="celshast-main" tabindex="-1">
             {% if meta and meta.get("env_icon") -%}
             <div class="farama-env-icon-container">
-              <img class="farama-env-icon" src="{{ meta.get('env_icon') }}">
+              <img class="farama-env-icon" alt="" src="{{ meta.get('env_icon') }}">
             </div>
             {%- endif %}
             {% block content %}{{ body }}{% endblock %}
@@ -239,10 +213,11 @@
           {% endblock footer %}
         </footer>
       </div>
-      <aside class="toc-drawer{% if celshast_hide_toc %} no-toc{% endif %}">
+      <aside id="page-contents" aria-label="{{ _('On this page') }}" class="toc-drawer{% if celshast_hide_toc %} no-toc{% endif %}">
         {% block right_sidebar %}
         {% if not celshast_hide_toc %}
         <div class="toc-sticky toc-scroll">
+          <button class="drawer-close" aria-label="{{ _('Close table of contents') }}">&times;</button>
           <div class="toc-title-container">
             <span class="toc-title">
               {{ _("On this page") }}

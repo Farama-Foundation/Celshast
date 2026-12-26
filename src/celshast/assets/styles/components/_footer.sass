@@ -107,3 +107,8 @@ footer
     color: var(--color-foreground-muted)
     font-size: var(--font-size--small)
     text-decoration: none
+
+// The fixed version selector must not cover the last footer link.
+@media (min-width: $full-width - $sidebar-width)
+  body:has(.versions_menu:not([hidden])) .bottom-of-page
+    padding-bottom: 3.5rem
