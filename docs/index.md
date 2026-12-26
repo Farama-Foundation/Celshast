@@ -8,7 +8,11 @@ hide-toc: true
 The Sphinx theme for Farama Foundation documentation sites.
 ```
 
-Celshast is a Sphinx theme based on [Furo](https://github.com/pradyunsg/furo). Install it with `pip install celshast` and set `html_theme = "celshast"` in `conf.py`.
+Celshast is a Sphinx theme based on [Furo](https://github.com/pradyunsg/furo).
+
+- [Install Celshast and preview your site](quickstart.md)
+- [Customise the theme](customisation/index.md)
+- [Browse examples of Sphinx markup](reference/index.md)
 
 ```{toctree}
 :hidden:

@@ -58,13 +58,17 @@ Dropdown content
 
 ## Cards
 
-```{card} Card Title
+````{card} Card Title
+```{card-header}
 Header
-^^^
+```
+
 Card content
-+++
+
+```{card-footer}
 Footer
 ```
+````
 
 ```{card} Clickable Card (external)
 :link: https://example.com
@@ -78,24 +82,24 @@ This also checks the interaction of only-dark and only-light.
 
 ````{grid} 1 1 2 3
 ```{grid-item-card} One
-:img-top: https://via.placeholder.com/700.png?text=One
+:img-top: ../_static/demo.png
 :link: https://example.com/
 ```
 
 ```{grid-item-card} Two (only-dark)
-:img-top: https://via.placeholder.com/700.png/000000/FFFFFF/?text=only-dark
+:img-top: ../_static/demo-dark.png
 :link: https://example.com/
 :class-item: only-dark
 ```
 
 ```{grid-item-card} Two (only-light)
-:img-top: https://via.placeholder.com/700.png/FFFFFF/000000?text=only-light
+:img-top: ../_static/demo-light.png
 :link: https://example.com/
 :class-item: only-light
 ```
 
 ```{grid-item-card} Three
-:img-top: https://via.placeholder.com/700.png?text=Three
+:img-top: ../_static/demo.png
 :link: https://example.com/
 ```
 ````

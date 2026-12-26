@@ -1,5 +1,7 @@
 # Design Notes
 
+These are the original design notes for [Furo](https://github.com/pradyunsg/furo), the theme Celshast is based on.
+
 ## Reason for existence
 
 Furo exists because, at the time of writing, no existing Sphinx documentation theme quite fit what I wanted. The rough structural elements I wanted were:

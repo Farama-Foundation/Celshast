@@ -2,7 +2,7 @@
 
 Tabs are good way to organize content, where the reader has choice they can make (usually based on their environment).
 
-While Sphinx does not provide tabs out-of-the-box, it is achievable by using extensions with Sphinx. Furo works well with the following extensions.
+While Sphinx does not provide tabs out-of-the-box, it is achievable by using extensions with Sphinx. Celshast works well with the following extensions.
 
 ## [sphinx-inline-tabs]
 

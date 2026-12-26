@@ -10,13 +10,7 @@ abbreviations like {abbr}`HTML (Hyper Text Markup Language)`.
 
 > This is blockquoted text.
 
-It is possible to have multiple paragraphs of text, which get separated
-from each other visually. When stronger visual separation is desired, a
-horizontal separator can be used (3 or more punctuation characters on a line).
-
----
-
-This is written in Markdown.
+This is a second paragraph in Markdown.
 
 +++
 
@@ -27,11 +21,13 @@ abbreviations like :abbr:`HTML (Hyper Text Markup Language)`.
 
     This is blockquoted text.
 
-It is possible to have multiple paragraphs of text, which get separated
-from each other visually. When stronger visual separation is desired, a
-horizontal separator can be used (4 or more punctuation characters on a line).
-
-----
-
-This is written in reStructuredText.
+This is a second paragraph in reStructuredText.
 ```
+
+## Horizontal rules
+
+Put a line of hyphens between two paragraphs to separate them. Use `---` in Markdown or `----` in reStructuredText. Leave a blank line on each side.
+
+---
+
+The rule above separates this paragraph from the previous one.

@@ -1,6 +1,6 @@
 # Internals
 
-Furo's internals contain an interesting mix of stupid-things-that-work and all kinds of bodges. Most of this project was built slowly over the span of a few weeks, as a part of an attempt to take a break from working on Python packaging stuff.
+Celshast combines a Python package, Jinja templates and a set of compiled styles and scripts.
 
 ## Repository Layout
 
@@ -13,14 +13,14 @@ The repository layout is pretty standard for a Python project, with a few quirks
 - `dist/` -- Generated as part of the release process.
 - `docs/` -- Sources for the documentation.
 - `src/`
-  - `furo/` -- actual source code for the package
+  - `celshast/` -- actual source code for the package
     - `__init__.py` -- Handles interaction with Sphinx and some configuration.
     - `navigation.py` -- Generates the sidebar navigation HTML.
     - `sphinxext.py` -- Defines the internal-only `furo-demo` directive.
     - `assets/` -- contains Sass and JS source code.
     - `theme/` -- the folder that Sphinx adds to template lookup.
-      - `furo/` -- main Sphinx theme folder
-        - `static/` -- contains compiles CSS and JS code.
+      - `celshast/` -- main Sphinx theme folder
+        - `static/` -- contains compiled CSS and JS code.
         - everything else here -- the underlying HTML templates.
 - `noxfile.py` -- for [nox](https://nox.readthedocs.io/).
 - `package.json` -- for [NPM](https://npmjs.com/).
@@ -29,27 +29,23 @@ The repository layout is pretty standard for a Python project, with a few quirks
 
 ## Theme build process
 
-Furo's build process uses {pypi}`sphinx-theme-builder` and Webpack. Running `webpack` in the repository root will compile the theme's CSS and JS assets (`src/celshast/assets/`) into the correct final files (inside `src/celshast/theme/celshast/static`).
+Celshast's build process uses {pypi}`sphinx-theme-builder` and Webpack. Running `webpack` in the repository root will compile the theme's CSS and JS assets (`src/celshast/assets/`) into the correct final files (inside `src/celshast/theme/celshast/static`).
 
 When generating a wheel (eg: for upload, or for installing from a source distribution), `sphinx-theme-builder` will use {pypi}`nodeenv` to create an isolated NodeJS installation (using the system NodeJS version if it matches the requirements).
 
-Thus, the source distribution does not contain the compiled JS artifacts and wheel distribution does. Both contain the original SASS/JS source code for Furo. Using the SASS/JS source code of Furo is consider "unstable" under the stability policy.
+Thus, the source distribution does not contain the compiled JS artifacts and wheel distribution does. Both contain the original SASS/JS source code for Celshast. Using the SASS/JS source code of Celshast is consider "unstable" under the stability policy.
 
 ## How stuff works
 
 ### Sidebar Navigation Tree
 
-This is was really tricky to get right. It is essentially a pure-CSS port of the Just the Docs theme's sidebar navigation.
+The sidebar uses CSS and checkboxes to expand nested sections.
 
 Each list item has a fixed height and a different color on hover. Items with a subtree underneath have a hidden checkbox, that is triggered when clicking the item. The checkbox holds the state of "expanded vs collapsed", which is used in the CSS to show the subtree appropriately. The checkbox is automatically checked if it is for the current page, or a parent of the current page.
-
-There was a painful amount of tweaking the CSS to get the subtrees to look just right even when there's long text and lots of content/subtrees etc. It works now, and that's all I care about.
 
 ### Contents sidebar
 
 This uses the `toc` variable that's provided by Sphinx. There's some CSS to hide the top-level bullet referring to this page's title. The rest of the tree is stylised without much complexity.
-
-The fancy bit is that Gumshoe.js is used to highlight the currently active heading (which heading is the content at the top pixel under). This is combined with some custom JS to scroll to the currently active heading in the toctree, which results in the contents sidebar scrolling with the user as they go.
 
 ### CSS variables for customisation
 
