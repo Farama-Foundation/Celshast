@@ -9,15 +9,11 @@ h2
 h3
     font-size: 1.4rem
 
-// If menu is active then all elements except the menu are not visible (i.e. only element with aria-hidden="true")
-html:has(.farama-header-menu.active)
-    visibility: hidden
+.no-js .farama-header .farama-header__right .farama-header-menu
+    display: none
 
-.farama-hidden[aria-hidden="true"]
-    visibility: hidden
-
-.farama-hidden[aria-hidden="false"]
-    visibility: visible
+html:has(#farama-menu[open])
+    overflow: hidden
 
 // Cookies Alert
 
@@ -67,7 +63,7 @@ article[role=main]:has(.farama-env-icon-container)
         display: flex
         margin-top: 7px
 
-    .section h1:first-child, .section h2:first-child, section h1:first-child, section h2:first-child
+    > .section > h1:first-child, > section > h1:first-child, > h1:first-child
         margin-left: 34px
 
 .farama-env-icon
@@ -113,9 +109,6 @@ article[role=main]:has(.farama-env-icon-container)
 
 // Farama Header
 
-html:has(.farama-header-menu.active)
-    overflow: hidden
-
 body
     --farama-header-height: 52px
     --farama-header-logo-margin: 10px
@@ -148,10 +141,13 @@ body
             color: var(--color-foreground-secondary)
 
     .farama-header__logo
+        object-fit: contain
+        max-width: 3rem
         max-height: calc(var(--farama-header-height) - var(--farama-header-logo-margin))
         margin: var(--farama-header-logo-margin)
 
     .farama-header__title
+        line-height: 1.25
         font-size: var(--font-size--normal)
         font-weight: normal
         margin: 0 0 2px 0
@@ -163,6 +159,13 @@ body
 
         a
             display: flex
+            min-width: 0
+            align-items: center
+
+        .farama-header__title
+            overflow: hidden
+            text-overflow: ellipsis
+            white-space: nowrap
 
     .farama-header__left--mobile
         display: none
@@ -238,6 +241,8 @@ body
                 background: none
                 border: none
                 cursor: pointer
+                align-items: center
+                min-height: 44px
 
                 img
                     width: 26px
@@ -248,21 +253,19 @@ body
                     align-self: center
 
 
-            &.active .farama-header-menu-container
-                transform: translateY(100vh)
-
             .farama-header-menu-container
                 position: fixed
-                z-index: 99
-                right: 0
-                top: -100vh
+                inset: 0
                 width: 100%
-                height: calc(100vh - calc(100vh - 100%))
-                transform: translateY(0)
+                max-width: none
+                height: 100%
+                max-height: none
+                border: none
+                padding: 0
+                margin: 0
                 box-sizing: border-box
-                transition: transform 0.2s ease-in
                 background-color: var(--color-background-secondary)
-                border-left: 1px solid var(--color-background-border)
+                color: var(--color-foreground-primary)
                 overflow: auto
 
                 .farama-header-menu__header
@@ -297,6 +300,10 @@ body
                             background: none
                             border: none
                             cursor: pointer
+                            align-items: center
+                            justify-content: center
+                            width: 44px
+                            height: 44px
 
                             svg
                                 width: 20px
@@ -373,9 +380,12 @@ body
     text-decoration: none
 
     img
+        object-fit: contain
+        max-width: 3rem
         height: calc(var(--farama-header-height) - 20px)
         margin: var(--farama-sidebar-logo-margin)
     span
+        overflow-wrap: anywhere
         color: var(--color-foreground-primary)
         &:hover
             text-decoration: none
@@ -400,6 +410,10 @@ body
     margin: 0 auto
 
     .farama-donate-btn
+        display: block
+        box-sizing: border-box
+        text-align: center
+        text-decoration: none
         width: 100%
         padding: 8px 12px
         color: #fff
@@ -438,7 +452,7 @@ body
         a
             text-decoration: none
 
-        button
+        button, .farama-donate-banner__go
             margin-left: 22px
             height: 36px
             position: relative
@@ -513,15 +527,6 @@ body
 
 .farama-project-logo img
     width: 65%
-
-.mobile-header
-    .header-center
-        transition: opacity 0.2s easy-in
-        opacity: 0
-
-.mobile-header.scrolled
-    .header-center
-        opacity: 1
 
 // Sphinx Gallery
 
@@ -634,6 +639,22 @@ body[data-theme="dark"]
 
 
 @media (max-width: 600px)
+    .cookie-alert__container
+        flex-wrap: wrap
+        gap: 0.5rem
+        padding: 0.75rem 0
+
+        p
+            flex-basis: 100%
+            margin: 0
+            line-height: 1.4
+            font-size: 0.9rem
+
+        .cookie-alert__button
+            flex: 1
+            margin: 0
+            min-height: 44px
+
     .farama-header
         padding: 0 4px
 
@@ -654,7 +675,7 @@ body[data-theme="dark"]
             margin-top: 1em
             justify-content: end
 
-            button
+            button, .farama-donate-banner__go
                 margin-left: 12px
                 height: 36px
 
@@ -668,8 +689,12 @@ body[data-theme="dark"]
 
 @media (max-width: 480px)
     .farama-header
-        .farama-header__title
-            width: 110px
+        .farama-header__left .farama-header__title
+            white-space: normal
+            display: -webkit-box
+            -webkit-line-clamp: 2
+            -webkit-box-orient: vertical
+            overflow-wrap: anywhere
 
         .farama-header-menu__btn-name
             text-align: right

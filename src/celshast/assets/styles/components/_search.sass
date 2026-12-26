@@ -15,3 +15,26 @@ ul.search
 [role=main] .highlighted
   background-color: var(--color-highlighted-background)
   color: var(--color-highlighted-text)
+
+.page-search
+  display: flex
+  gap: 0.5rem
+
+  input, button
+    color: inherit
+    border: 1px solid var(--color-foreground-border)
+    border-radius: var(--sidebar-search-border-radius)
+    min-height: 2.75rem
+    padding: 0.5rem 0.75rem
+
+  input
+    background: var(--color-background-primary)
+    flex: 1
+    min-width: 0
+
+  button
+    background: var(--color-background-secondary)
+    cursor: pointer
+
+    &:hover
+      background: var(--color-background-hover)

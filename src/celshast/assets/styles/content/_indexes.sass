@@ -10,3 +10,10 @@
   ul
     margin-top: 0
     margin-bottom: 0
+
+.genindextable
+  overflow-wrap: anywhere
+  @media (max-width: $content-width)
+    td
+      display: block
+      width: auto !important // Override Sphinx's inline column widths.

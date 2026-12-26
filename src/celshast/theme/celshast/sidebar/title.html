@@ -1,7 +1,9 @@
 <a class="farama-sidebar__title" href="{{ pathto(master_doc) }}">
     {%- if theme_light_logo and theme_dark_logo %}
-      <img class="farama-header__logo only-light" src="{{ pathto('_static/' + theme_light_logo, 1) }}" alt="Light Logo"/>
-      <img class="farama-header__logo only-dark" src="{{ pathto('_static/' + theme_dark_logo, 1) }}" alt="Dark Logo"/>
+      <img class="farama-header__logo only-light" src="{{ pathto('_static/' + theme_light_logo, 1) }}" alt=""/>
+      <img class="farama-header__logo only-dark" src="{{ pathto('_static/' + theme_dark_logo, 1) }}" alt=""/>
+    {%- elif logo_url %}
+      <img class="farama-header__logo" src="{{ logo_url|e }}" alt=""/>
     {%- endif %}
-    <span class="farama-header__title">{{ docstitle if docstitle else project }}</span>
+    <span class="farama-header__title{% if theme_sidebar_hide_name and (logo_url or (theme_light_logo and theme_dark_logo)) %} visually-hidden{% endif %}">{{ docstitle if docstitle else project }}</span>
   </a>

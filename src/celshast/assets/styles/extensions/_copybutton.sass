@@ -1,8 +1,10 @@
 .highlight
   // Reserve a fixed gutter outside the scrollable code viewport so long lines
   // never move underneath the control.
-  pre
-    margin-right: 3.75rem
+  &:has(button.copybtn)
+    min-height: 2.75rem
+    pre
+      margin-right: 3.75rem
 
   &:hover button.copybtn
     color: var(--color-code-foreground)
@@ -17,11 +19,12 @@
     height: 2.75rem
     width: 2.75rem
 
-    top: 0.625rem // $code-spacing-vertical
+    // Center on single-line snippets without extending below the block.
+    top: min(0.625rem, 50% - 1.375rem)
     right: 0.5rem
 
     // Make it look better
-    color: var(--color-background-item)
+    color: var(--color-foreground-muted)
     background-color: var(--color-code-background)
     border: none
 

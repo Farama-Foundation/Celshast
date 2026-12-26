@@ -66,4 +66,14 @@ def test_viewcode_layout(tmp_path: Path) -> None:
             "el => el.getBoundingClientRect().right <= "
             "document.querySelector('.toc-drawer').getBoundingClientRect().left"
         )
+        # The 44px copy target must fit even on a single-line example.
+        for width in (375, 1440):
+            page.set_viewport_size({"width": width, "height": 800})
+            assert page.locator("article .highlight button.copybtn").evaluate(
+                """button => {
+                    const box = button.parentElement.getBoundingClientRect();
+                    const target = button.getBoundingClientRect();
+                    return target.top >= box.top && target.bottom <= box.bottom;
+                }"""
+            )
         browser.close()

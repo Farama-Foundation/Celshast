@@ -16,13 +16,11 @@ def _get_navigation_expand_image(soup: BeautifulSoup) -> Tag:
     return retval
 
 
-@functools.lru_cache(maxsize=None)
+# Per-page "current" classes make many trees unique. Bound the number of
+# complete input/output HTML pairs retained by long-running Sphinx builds.
+@functools.lru_cache(maxsize=32)
 def get_navigation_tree(toctree_html: str) -> str:
-    """Modify the given navigation tree, with furo-specific elements.
-
-    Adds a checkbox + corresponding label to <li>s that contain a <ul> tag, to enable
-    the I-spent-too-much-time-making-this-CSS-only collapsing sidebar tree.
-    """
+    """Add controls for nested navigation and mark the current page."""
     if not toctree_html:
         return toctree_html
 
@@ -37,7 +35,10 @@ def get_navigation_tree(toctree_html: str) -> str:
             last_element_with_current = element
 
         # Nothing more to do, unless this has "children"
-        if not element.find("ul"):
+        if not element.find("ul", recursive=False):
+            continue
+        link = element.find("a", recursive=False)
+        if link is None:
             continue
 
         # Add a class to indicate that this has children.
@@ -55,14 +56,14 @@ def get_navigation_tree(toctree_html: str) -> str:
             },
         )
         screen_reader_label = soup.new_tag(
-            "div",
+            "span",
             attrs={"class": "visually-hidden"},
         )
-        screen_reader_label.string = f"Toggle navigation of {element.find('a').text}"
+        screen_reader_label.string = f"Toggle navigation of {link.get_text(strip=True)}"
         label.append(screen_reader_label)
         label.append(_get_navigation_expand_image(soup))
 
-        element.insert(1, label)
+        link.insert_after(label)
 
         # Add the checkbox that's used to store expanded/collapsed state.
         checkbox = soup.new_tag(
@@ -79,9 +80,12 @@ def get_navigation_tree(toctree_html: str) -> str:
         if "current" in classes:
             checkbox.attrs["checked"] = ""
 
-        element.insert(1, checkbox)
+        label.insert_before(checkbox)
 
     if last_element_with_current is not None:
         last_element_with_current["class"].append("current-page")
+        current = last_element_with_current.find("a", recursive=False)
+        if current is not None:
+            current["aria-current"] = "page"
 
     return str(soup)

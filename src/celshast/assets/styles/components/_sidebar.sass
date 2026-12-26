@@ -69,12 +69,12 @@
 
   width: 100%
 
-  color: var(--color-sidebar-search-foreground)
+  color: var(--color-sidebar-search-foreground, var(--color-sidebar-search-text))
   background: transparent
   z-index: 10
 
-  &:focus
-    outline: none
+  &:focus-visible
+    outline: 2px solid var(--color-brand-content)
 
   &::placeholder
     font-size: var(--sidebar-search-input-font-size)
@@ -211,7 +211,14 @@
 
 .toctree-checkbox
   position: absolute
-  display: none
+  right: 0
+  width: 1px
+  height: 1px
+  opacity: 0
+
+  &:focus-visible + label
+    outline: 2px solid var(--color-brand-content)
+    outline-offset: -2px
 
 ////////////////////////////////////////////////////////////////////////////////
 // Togglable expand/collapse

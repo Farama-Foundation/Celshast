@@ -11,6 +11,7 @@
 {%- endblock htmltitle -%}
 
 {% block content %}
+<h1>{{ _("Search") }}</h1>
 <noscript>
 <div class="admonition error">
   <p class="admonition-title">{% trans %}Error{% endtrans %}</p>
@@ -20,10 +21,23 @@
 </div>
 </noscript>
 
+<form class="page-search" action="{{ pathto('search') }}" method="get" role="search">
+  <input type="search" name="q" required aria-label="{{ _('Search documentation') }}" placeholder="{{ _('Search documentation') }}">
+  <button type="submit">{{ _("Search") }}</button>
+</form>
 <div id="search-results"></div>
 {% endblock %}
 
 {% block scripts -%}
 {{ super() }}
-<script src="{{ pathto('searchindex.js', 1) }}"></script>
+<script>
+  // Queue the index after the optional highlighter. Sphinx waits for
+  // Search.setIndex before it executes a pending query.
+  (() => {
+    const index = document.createElement("script");
+    index.async = false;
+    index.src = {{ pathto('searchindex.js', 1)|tojson }};
+    document.head.append(index);
+  })();
+</script>
 {%- endblock scripts %}
