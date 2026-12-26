@@ -98,7 +98,8 @@ def lint(session):
 @nox.session(reuse_venv=True)
 def tests(session):
     # The tests build real Sphinx projects, some of them with MyST.
-    session.install("pytest", "-r", "docs/requirements.txt", ".")
+    session.install("pytest", "playwright", "-r", "docs/requirements.txt", ".")
+    session.run("playwright", "install", "chromium", "--only-shell")
     session.run(
         "pytest",
         *session.posargs,
