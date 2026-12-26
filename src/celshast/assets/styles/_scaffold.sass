@@ -142,6 +142,19 @@ article
   flex-direction: column
   justify-content: space-between
 
+// Sphinx viewcode pages contain a single listing. Give it all the space
+// beside the navigation, including the gutters used to center prose.
+.page:has(.viewcode-block)
+  .sidebar-drawer
+    width: $sidebar-width
+
+  // Let long lines scroll inside <pre> without stretching either flex item.
+  .main-container, .content
+    min-width: 0
+
+  .content
+    flex: 1
+
 .icon
   display: inline-block
   height: 1rem
