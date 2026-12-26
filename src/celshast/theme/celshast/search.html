@@ -11,6 +11,7 @@
 {%- endblock htmltitle -%}
 
 {% block content %}
+<h1>{{ _("Search") }}</h1>
 <noscript>
 <div class="admonition error">
   <p class="admonition-title">{% trans %}Error{% endtrans %}</p>
@@ -20,7 +21,6 @@
 </div>
 </noscript>
 
-<h1>{{ _("Search") }}</h1>
 <form class="page-search" action="{{ pathto('search') }}" method="get" role="search">
   <input type="search" name="q" required aria-label="{{ _('Search documentation') }}" placeholder="{{ _('Search documentation') }}">
   <button type="submit">{{ _("Search") }}</button>
